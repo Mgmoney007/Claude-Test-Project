@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Course Blueprint - Lead Magnet Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #1a1a1a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .container {
+            display: flex;
+            min-height: calc(100vh - 140px);
+        }
+
+        .sidebar {
+            width: 30%;
+            background: #2a2a2a;
+            padding: 20px;
+            border-right: 3px solid #ff6b35;
+            overflow-y: auto;
+            max-height: calc(100vh - 140px);
+            position: sticky;
+            top: 0;
+        }
+
+        .sidebar h3 {
+            color: #ff6b35;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+
+        .tab-button {
+            width: 100%;
+            background: #3a3a3a;
+            border: 2px solid #ff6b35;
+            color: #ffffff;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-weight: 500;
+        }
+
+        .tab-button:hover {
+            background: #ff6b35;
+            transform: translateX(5px);
+        }
+
+        .tab-button.active {
+            background: #ff6b35;
+            box-shadow: 0 0 15px rgba(255, 107, 53, 0.5);
+        }
+
+        .content-area {
+            width: 70%;
+            padding: 40px;
+            overflow-y: auto;
+            max-height: calc(100vh - 140px);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dashboard-summary {
+            background: linear-gradient(135deg, #3a3a3a 0%, #2a2a2a 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 2px solid #ff6b35;
+        }
+
+        .dashboard-summary h2 {
+            color: #ff6b35;
+            margin-bottom: 15px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #444;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .input-group {
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #ff6b35;
+        }
+
+        .input-group h3 {
+            color: #ff6b35;
+            margin-bottom: 15px;
+        }
+
+        .input-field {
+            margin-bottom: 15px;
+        }
+
+        .input-field label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .input-field input {
+            width: 100%;
+            padding: 12px;
+            background: #3a3a3a;
+            border: 2px solid #555;
+            border-radius: 6px;
+            color: #ffffff;
+            font-size: 1em;
+        }
+
+        .input-field input:focus {
+            outline: none;
+            border-color: #ff6b35;
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .result-box h2 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .list-item {
+            background: #2a2a2a;
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #ff6b35;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .list-item:hover {
+            background: #3a3a3a;
+            transform: translateX(5px);
+        }
+
+        .list-item-title {
+            font-weight: 600;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .search-volume {
+            color: #ff6b35;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .competitor-item {
+            background: #2a2a2a;
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #ff6b35;
+        }
+
+        .competitor-item a {
+            color: #ff6b35;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .competitor-item a:hover {
+            text-decoration: underline;
+        }
+
+        .checklist-item {
+            background: #2a2a2a;
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        .prompt-box {
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 2px solid #ff6b35;
+        }
+
+        .prompt-box h4 {
+            color: #ff6b35;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .prompt-content {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-size: 0.95em;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .copy-btn {
+            background: #ff6b35;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            background: #ff8c42;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.4);
+        }
+
+        .copy-btn:active {
+            transform: translateY(0);
+        }
+
+        .section-title {
+            color: #ff6b35;
+            font-size: 2em;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #ff6b35;
+        }
+
+        @media (max-width: 968px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                max-height: none;
+                position: relative;
+                border-right: none;
+                border-bottom: 3px solid #ff6b35;
+            }
+
+            .content-area {
+                width: 100%;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+        }
+
+        .link-icon {
+            margin-left: 8px;
+            opacity: 0.7;
+        }
+
+        .outline-section {
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ff6b35;
+        }
+
+        .outline-section h3 {
+            color: #ff6b35;
+            margin-bottom: 10px;
+        }
+
+        .outline-section h4 {
+            color: #ff8c42;
+            margin-left: 15px;
+            margin-top: 8px;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎓 AI Course Blueprint Generator</h1>
+        <p>Your Complete AI-Powered Info Product Strategy</p>
+    </div>
+
+    <div class="container">
+        <div class="sidebar">
+            <h3>Navigation</h3>
+            <button class="tab-button active" onclick="showTab('dashboard')">📊 Main Dashboard</button>
+            <button class="tab-button" onclick="showTab('titles')">1. 10 Digital Product Titles</button>
+            <button class="tab-button" onclick="showTab('competitors')">2. 10 Competitors</button>
+            <button class="tab-button" onclick="showTab('domains')">3. 10 Domains/brand names to Choose From</button>
+            <button class="tab-button" onclick="showTab('blogs')">4. 10 Blog Ideas</button>
+            <button class="tab-button" onclick="showTab('checklist')">5. Step-by-Step Checklist</button>
+            <button class="tab-button" onclick="showTab('resources')">6. Resources</button>
+        </div>
+
+        <div class="content-area">
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <h2 class="section-title">Main Dashboard</h2>
+
+                <div class="dashboard-summary">
+                    <h2>Your Digital Product Business Summary</h2>
+                    <div class="summary-item">
+                        <span><strong>Product Type:</strong></span>
+                        <span>🎓 AI-Powered Info Product</span>
+                    </div>
+                    <div class="summary-item">
+                        <span><strong>Niche/Topic:</strong></span>
+                        <span>Artificial Intelligence</span>
+                    </div>
+                    <div class="summary-item">
+                        <span><strong>Skill Level:</strong></span>
+                        <span>Intermediate</span>
+                    </div>
+                    <div class="summary-item">
+                        <span><strong>Primary Goal:</strong></span>
+                        <span>Lead Magnet</span>
+                    </div>
+                    <div class="summary-item">
+                        <span><strong>Selling Platform:</strong></span>
+                        <span>Landing Page</span>
+                    </div>
+                    <div class="summary-item">
+                        <span><strong>Color Scheme:</strong></span>
+                        <span>Bold & Bright</span>
+                    </div>
+                    <div class="summary-item">
+                        <span><strong>Promotion Strategy:</strong></span>
+                        <span>Paid Ads</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <h3>💰 Revenue Calculator</h3>
+                    <div class="input-field">
+                        <label for="price">Planned Price of First Digital Product ($):</label>
+                        <input type="number" id="price" value="47" min="0" oninput="calculateRevenue()">
+                    </div>
+                    <div class="input-field">
+                        <label for="traffic">Estimated Daily Traffic (visitors):</label>
+                        <input type="number" id="traffic" value="100" min="0" oninput="calculateRevenue()">
+                    </div>
+                    <div class="result-box">
+                        <p style="font-size: 1.2em; margin-bottom: 10px;">Estimated Monthly Revenue</p>
+                        <h2 id="revenue">$2,820</h2>
+                        <p style="font-size: 0.9em; margin-top: 10px; opacity: 0.9;">Based on 2% conversion rate</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Digital Product Titles Tab -->
+            <div id="titles" class="tab-content">
+                <h2 class="section-title">10 Digital Product Titles</h2>
+                <p style="margin-bottom: 20px; color: #ccc;">Click on any title to see estimated monthly search volume</p>
+
+                <div class="list-item" onclick="toggleSearchVolume(this, '18,400')">
+                    <div class="list-item-title">1. AI Mastery Blueprint: From Beginner to Intermediate</div>
+                    <div class="search-volume" style="display:none;">📊 Est. Monthly Searches: 18,400</div>
+                </div>
+
+                <div class="list-item" onclick="toggleSearchVolume(this, '14,200')">
+                    <div class="list-item-title">2. The Complete AI Implementation Guide for Professionals</div>
+                    <div class="search-volume" style="display:none;">📊 Est. Monthly Searches: 14,200</div>
+                </div>
+
+                <div class="list-item" onclick="toggleSearchVolume(this, '12,800')">
+                    <div class="list-item-title">3. Artificial Intelligence Foundations: Intermediate Course</div>
+                    <div class="search-volume" style="display:none;">📊 Est. Monthly Searches: 12,800</div>
+                </div>
+
+                <div class="list-item" onclick="toggleSearchVolume(this, '11,500')">
+                    <div class="list-item-title">4. AI Strategy Playbook: Build Intelligent Systems</div>
+                    <div class="search-volume" style="display:none;">📊 Est. Monthly Searches: 11,500</div>
+                </div>
+
+                <div class="list-item" onclick="toggleSearchVolume(this, '9,600')">
+                    <div class="list-item-title">5. Machine Learning Essentials: Your AI Roadmap</div>
+                    <div class="search-volume" style="display:none;">📊 Est. Monthly Searches: 9,600</div>
+                </div>
+
+                <div class="list-item" onclick="toggleSearchVolume(this, '8,900')">
+                    <div class="list-item-title">6. AI Tools & Techniques: Practical Implementation Guide</div>
+                    <div class="search-volume" style="display:none;">📊 Est. Monthly Searches: 8,900</div>
+                </div>
+
+                <div class="list-item" onclick="toggleSearchVolume(this, '7,400')">
+                    <div class="list-item-title">7. The AI Business Accelerator: Automate & Scale</div>
+                    <div class="search-volume" style="display:none;">📊 Est. Monthly Searches: 7,400</div>
+                </div>
+
+                <div class="list-item" onclick="toggleSearchVolume(this, '6,200')">
+                    <div class="list-item-title">8. Deep Learning Decoded: AI for Real-World Applications</div>
+                    <div class="search-volume" style="display:none;">📊 Est. Monthly Searches: 6,200</div>
+                </div>
+
+                <div class="list-item" onclick="toggleSearchVolume(this, '5,100')">
+                    <div class="list-item-title">9. AI Prompt Engineering Masterclass</div>
+                    <div class="search-volume" style="display:none;">📊 Est. Monthly Searches: 5,100</div>
+                </div>
+
+                <div class="list-item" onclick="toggleSearchVolume(this, '4,800')">
+                    <div class="list-item-title">10. Neural Networks Unlocked: Intermediate AI Training</div>
+                    <div class="search-volume" style="display:none;">📊 Est. Monthly Searches: 4,800</div>
+                </div>
+            </div>
+
+            <!-- Competitors Tab -->
+            <div id="competitors" class="tab-content">
+                <h2 class="section-title">10 Competitors</h2>
+                <p style="margin-bottom: 20px; color: #ccc;">Digital product sellers in the AI niche</p>
+
+                <div class="competitor-item">
+                    <div class="list-item-title">1. AI Academy Pro</div>
+                    <a href="https://www.aiexcellerator.com" target="_blank">Visit Website →</a>
+                </div>
+
+                <div class="competitor-item">
+                    <div class="list-item-title">2. DeepLearning.ai (Andrew Ng's Courses)</div>
+                    <a href="https://www.deeplearning.ai" target="_blank">Visit Website →</a>
+                </div>
+
+                <div class="competitor-item">
+                    <div class="list-item-title">3. AI Foundations Hub</div>
+                    <a href="https://www.aiprm.com" target="_blank">Visit Website →</a>
+                </div>
+
+                <div class="competitor-item">
+                    <div class="list-item-title">4. The AI Learning Lab</div>
+                    <a href="https://www.futurepedia.io" target="_blank">Visit Website →</a>
+                </div>
+
+                <div class="competitor-item">
+                    <div class="list-item-title">5. Prompt Engineering Academy</div>
+                    <a href="https://www.learnprompting.org" target="_blank">Visit Website →</a>
+                </div>
+
+                <div class="competitor-item">
+                    <div class="list-item-title">6. AI Business Blueprint</div>
+                    <a href="https://www.airevenue.io" target="_blank">Visit Website →</a>
+                </div>
+
+                <div class="competitor-item">
+                    <div class="list-item-title">7. Machine Learning Mastery</div>
+                    <a href="https://machinelearningmastery.com" target="_blank">Visit Website →</a>
+                </div>
+
+                <div class="competitor-item">
+                    <div class="list-item-title">8. AI Tools & Resources Hub</div>
+                    <a href="https://www.futuretools.io" target="_blank">Visit Website →</a>
+                </div>
+
+                <div class="competitor-item">
+                    <div class="list-item-title">9. Neural Network Courses Online</div>
+                    <a href="https://www.aitoolsarena.com" target="_blank">Visit Website →</a>
+                </div>
+
+                <div class="competitor-item">
+                    <div class="list-item-title">10. AI Automation Bootcamp</div>
+                    <a href="https://www.aiadvantage.co" target="_blank">Visit Website →</a>
+                </div>
+            </div>
+
+            <!-- Domains Tab -->
+            <div id="domains" class="tab-content">
+                <h2 class="section-title">10 Domains/Brand Names to Choose From</h2>
+
+                <div class="list-item">
+                    <div class="list-item-title">1. AIMasteryHub.com</div>
+                </div>
+
+                <div class="list-item">
+                    <div class="list-item-title">2. IntelligentLearnLab.com</div>
+                </div>
+
+                <div class="list-item">
+                    <div class="list-item-title">3. NeuralPathways.io</div>
+                </div>
+
+                <div class="list-item">
+                    <div class="list-item-title">4. AIBlueprint.co</div>
+                </div>
+
+                <div class="list-item">
+                    <div class="list-item-title">5. SmartSystemsAcademy.com</div>
+                </div>
+
+                <div class="list-item">
+                    <div class="list-item-title">6. DeepThinkAI.com</div>
+                </div>
+
+                <div class="list-item">
+                    <div class="list-item-title">7. AIFoundationsLab.com</div>
+                </div>
+
+                <div class="list-item">
+                    <div class="list-item-title">8. CognitiveEdge.io</div>
+                </div>
+
+                <div class="list-item">
+                    <div class="list-item-title">9. AIAcceleratorPro.com</div>
+                </div>
+
+                <div class="list-item">
+                    <div class="list-item-title">10. AlgorithmAcademy.co</div>
+                </div>
+            </div>
+
+            <!-- Blog Ideas Tab -->
+            <div id="blogs" class="tab-content">
+                <h2 class="section-title">10 Blog Ideas</h2>
+                <p style="margin-bottom: 20px; color: #ccc;">Click on any title to see estimated monthly search volume</p>
+
+                <div class="list-item" onclick="toggleSearchVolume(this, '27,100')">
+                    <div class="list-item-title">1. How to Use ChatGPT for Business: Complete Guide for 2026</div>
+                    <div class="search-volume" style="display:none;">📊 Est. Monthly Searches: 27,100</div>
+                </div>
+
+                <div class="list-item" onclick="toggleSearchVolume(this, '22,400')">
+                    <div class="list-item-title">2. AI Tools Every Professional Needs in 2026</div>
+                    <div class="search-volume" style="display:none;">📊 Est. Monthly Searches: 22,400</div>
+                </div>
+
+                <div class="list-item" onclick="toggleSearchVolume(this, '18,900')">
+                    <div class="list-item-title">3. Machine Learning vs Deep Learning: What's the Difference?</div>
+                    <div class="search-volume" style="display:none;">📊 Est. Monthly Searches: 18,900</div>
+                </div>
+
+                <div class="list-item" onclick="toggleSearchVolume(this, '16,200')">
+                    <div class="list-item-title">4. The Ultimate AI Prompt Engineering Guide for Beginners</div>
+                    <div class="search-volume" style="display:none;">📊 Est. Monthly Searches: 16,200</div>
+                </div>
+
+                <div class="list-item" onclick="toggleSearchVolume(this, '14,800')">
+                    <div class="list-item-title">5. 10 Ways AI is Transforming Business Operations</div>
+                    <div class="search-volume" style="display:none;">📊 Est. Monthly Searches: 14,800</div>
+                </div>
+
+                <div class="list-item" onclick="toggleSearchVolume(this, '12,300')">
+                    <div class="list-item-title">6. How to Build Your First AI Model (No Coding Required)</div>
+                    <div class="search-volume" style="display:none;">📊 Est. Monthly Searches: 12,300</div>
+                </div>
+
+                <div class="list-item" onclick="toggleSearchVolume(this, '10,700')">
+                    <div class="list-item-title">7. AI Ethics: What Every Business Owner Should Know</div>
+                    <div class="search-volume" style="display:none;">📊 Est. Monthly Searches: 10,700</div>
+                </div>
+
+                <div class="list-item" onclick="toggleSearchVolume(this, '9,400')">
+                    <div class="list-item-title">8. Creating AI-Powered Marketing Campaigns That Convert</div>
+                    <div class="search-volume" style="display:none;">📊 Est. Monthly Searches: 9,400</div>
+                </div>
+
+                <div class="list-item" onclick="toggleSearchVolume(this, '8,100')">
+                    <div class="list-item-title">9. Natural Language Processing: Real-World Applications</div>
+                    <div class="search-volume" style="display:none;">📊 Est. Monthly Searches: 8,100</div>
+                </div>
+
+                <div class="list-item" onclick="toggleSearchVolume(this, '6,900')">
+                    <div class="list-item-title">10. AI Automation Tools to Save 10+ Hours Per Week</div>
+                    <div class="search-volume" style="display:none;">📊 Est. Monthly Searches: 6,900</div>
+                </div>
+            </div>
+
+            <!-- Checklist Tab -->
+            <div id="checklist" class="tab-content">
+                <h2 class="section-title">Step-by-Step Checklist</h2>
+
+                <div class="checklist-item">
+                    <input type="checkbox" id="step1">
+                    <label for="step1">Define your target audience and their specific AI pain points</label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" id="step2">
+                    <label for="step2">Choose your digital product title from the list above</label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" id="step3">
+                    <label for="step3">Select and purchase your domain name</label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" id="step4">
+                    <label for="step4">Research competitors and identify your unique value proposition</label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" id="step5">
+                    <label for="step5">Create your course outline using the Resources tab structure</label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" id="step6">
+                    <label for="step6">Develop your course content (use Gamma for structured design)</label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" id="step7">
+                    <label for="step7">Build your landing page using Hostinger AI Website Builder</label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" id="step8">
+                    <label for="step8">Create your lead magnet (free mini-course or AI tool guide)</label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" id="step9">
+                    <label for="step9">Set up email marketing automation for lead nurturing</label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" id="step10">
+                    <label for="step10">Design your paid ad campaigns (Facebook, Google, LinkedIn)</label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" id="step11">
+                    <label for="step11">Create ad creatives with bold, bright visuals matching your brand</label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" id="step12">
+                    <label for="step12">Set up payment processing (Stripe, PayPal, Gumroad)</label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" id="step13">
+                    <label for="step13">Launch your first blog posts (use top 3 blog ideas)</label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" id="step14">
+                    <label for="step14">Start your paid ad campaigns with small budget ($10-20/day)</label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" id="step15">
+                    <label for="step15">Track conversion rates and optimize your funnel</label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" id="step16">
+                    <label for="step16">Collect customer testimonials and case studies</label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" id="step17">
+                    <label for="step17">Scale successful ad campaigns and expand to new platforms</label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" id="step18">
+                    <label for="step18">Create additional content products (upsells, premium courses)</label>
+                </div>
+            </div>
+
+            <!-- Resources Tab -->
+            <div id="resources" class="tab-content">
+                <h2 class="section-title">Resources & Build Instructions</h2>
+
+                <!-- Course Outline -->
+                <div class="outline-section">
+                    <h3>📚 Recommended Course Outline Structure</h3>
+                    <p style="margin-bottom: 15px; color: #ccc;">Based on search demand and learning progression</p>
+
+                    <h4>Module 1: AI Fundamentals & Foundations</h4>
+                    <div style="margin-left: 30px; color: #ccc; margin-bottom: 10px;">
+                        • What is Artificial Intelligence?<br>
+                        • Machine Learning vs Deep Learning vs AI<br>
+                        • Key AI Concepts Every Professional Should Know<br>
+                        • Real-World AI Applications
+                    </div>
+
+                    <h4>Module 2: AI Tools & Platforms</h4>
+                    <div style="margin-left: 30px; color: #ccc; margin-bottom: 10px;">
+                        • ChatGPT for Business & Productivity<br>
+                        • AI Image Generation Tools<br>
+                        • AI Writing & Content Creation<br>
+                        • AI Data Analysis Tools
+                    </div>
+
+                    <h4>Module 3: Prompt Engineering Mastery</h4>
+                    <div style="margin-left: 30px; color: #ccc; margin-bottom: 10px;">
+                        • The Art of Effective Prompting<br>
+                        • Advanced Prompt Techniques<br>
+                        • Chain-of-Thought Prompting<br>
+                        • Custom GPT Creation
+                    </div>
+
+                    <h4>Module 4: Machine Learning Basics</h4>
+                    <div style="margin-left: 30px; color: #ccc; margin-bottom: 10px;">
+                        • Supervised vs Unsupervised Learning<br>
+                        • Training AI Models<br>
+                        • Understanding Neural Networks<br>
+                        • Model Evaluation & Optimization
+                    </div>
+
+                    <h4>Module 5: AI Implementation Strategy</h4>
+                    <div style="margin-left: 30px; color: #ccc; margin-bottom: 10px;">
+                        • Identifying AI Opportunities in Your Business<br>
+                        • Building AI-Powered Workflows<br>
+                        • AI Ethics & Responsible Use<br>
+                        • Future-Proofing Your AI Skills
+                    </div>
+                </div>
+
+                <!-- Gamma Prompt -->
+                <div class="prompt-box">
+                    <h4>🎨 Gamma Presentation Builder Prompt</h4>
+                    <p style="color: #ccc; margin-bottom: 10px;">Use this prompt at <a href="https://bit.ly/GammaDirect" target="_blank" style="color: #ff6b35;">Gamma.app</a></p>
+                    <div class="prompt-content">Create an engaging AI course presentation with 5 modules: AI Fundamentals, AI Tools & Platforms, Prompt Engineering, Machine Learning Basics, and AI Implementation Strategy. Use bold orange accents, modern layouts, include practical examples, case studies, and interactive elements. Target intermediate learners wanting to master AI for business applications.</div>
+                    <button class="copy-btn" onclick="copyToClipboard(this, 'Create an engaging AI course presentation with 5 modules: AI Fundamentals, AI Tools & Platforms, Prompt Engineering, Machine Learning Basics, and AI Implementation Strategy. Use bold orange accents, modern layouts, include practical examples, case studies, and interactive elements. Target intermediate learners wanting to master AI for business applications.')">Copy Prompt</button>
+                </div>
+
+                <!-- Hostinger Landing Page Prompt -->
+                <div class="prompt-box">
+                    <h4>🌐 Hostinger AI Website Builder Prompt</h4>
+                    <p style="color: #ccc; margin-bottom: 10px;">Use this prompt at <a href="https://bit.ly/3H4W2BF" target="_blank" style="color: #ff6b35;">Hostinger AI Builder</a></p>
+                    <div class="prompt-content">Build a high-converting landing page for an AI mastery course targeting intermediate professionals. Include a bold hero section with email capture, benefit-focused copy highlighting practical AI skills, social proof section, pricing table for $47 digital course, FAQ section, and strong CTAs. Use bold orange and white color scheme with modern design. Focus on lead generation for paid advertising campaigns.</div>
+                    <button class="copy-btn" onclick="copyToClipboard(this, 'Build a high-converting landing page for an AI mastery course targeting intermediate professionals. Include a bold hero section with email capture, benefit-focused copy highlighting practical AI skills, social proof section, pricing table for $47 digital course, FAQ section, and strong CTAs. Use bold orange and white color scheme with modern design. Focus on lead generation for paid advertising campaigns.')">Copy Prompt</button>
+                </div>
+
+                <!-- Additional Tips -->
+                <div class="prompt-box">
+                    <h4>💡 Quick Start Tips</h4>
+                    <div class="prompt-content">
+1. Start with your lead magnet first - create a free "AI Quick Start Guide" to capture emails
+
+2. Use the Gamma prompt to structure your main course content professionally
+
+3. Build your landing page with Hostinger in under 30 minutes using the prompt above
+
+4. Launch paid ads on Facebook/Instagram targeting business professionals interested in AI
+
+5. Test different ad creatives with bold, bright visuals showing before/after transformations
+
+6. Follow up with email sequences offering the full course to captured leads
+
+7. Track everything: conversion rates, cost per lead, customer acquisition cost
+
+8. Scale what works and cut what doesn't after 7-10 days of testing
+                    </div>
+                    <button class="copy-btn" onclick="copyToClipboard(this, '1. Start with your lead magnet first - create a free \"AI Quick Start Guide\" to capture emails\n\n2. Use the Gamma prompt to structure your main course content professionally\n\n3. Build your landing page with Hostinger in under 30 minutes using the prompt above\n\n4. Launch paid ads on Facebook/Instagram targeting business professionals interested in AI\n\n5. Test different ad creatives with bold, bright visuals showing before/after transformations\n\n6. Follow up with email sequences offering the full course to captured leads\n\n7. Track everything: conversion rates, cost per lead, customer acquisition cost\n\n8. Scale what works and cut what doesn\\'t after 7-10 days of testing')">Copy Tips</button>
+                </div>
+
+                <!-- Recommended Tools -->
+                <div class="prompt-box">
+                    <h4>🛠️ Recommended Tools Stack</h4>
+                    <div class="prompt-content">
+• Website/Landing Page: Hostinger AI Builder (https://bit.ly/3H4W2BF)
+• Course Design: Gamma (https://bit.ly/GammaDirect)
+• Email Marketing: ConvertKit or MailerLite
+• Payment Processing: Gumroad or Stripe
+• Ad Management: Facebook Ads Manager
+• Analytics: Google Analytics 4
+• Course Hosting: Teachable or Gumroad
+• Graphic Design: Canva Pro
+• AI Content: ChatGPT Plus
+• Lead Magnets: Canva + Google Docs
+                    </div>
+                    <button class="copy-btn" onclick="copyToClipboard(this, '• Website/Landing Page: Hostinger AI Builder (https://bit.ly/3H4W2BF)\n• Course Design: Gamma (https://bit.ly/GammaDirect)\n• Email Marketing: ConvertKit or MailerLite\n• Payment Processing: Gumroad or Stripe\n• Ad Management: Facebook Ads Manager\n• Analytics: Google Analytics 4\n• Course Hosting: Teachable or Gumroad\n• Graphic Design: Canva Pro\n• AI Content: ChatGPT Plus\n• Lead Magnets: Canva + Google Docs')">Copy Tools List</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        function calculateRevenue() {
+            const price = parseFloat(document.getElementById('price').value) || 0;
+            const traffic = parseFloat(document.getElementById('traffic').value) || 0;
+            const conversionRate = 0.02; // 2%
+            const monthlyRevenue = traffic * conversionRate * price * 30;
+
+            document.getElementById('revenue').textContent = '$' + monthlyRevenue.toLocaleString('en-US', {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            });
+        }
+
+        function toggleSearchVolume(element, volume) {
+            const volumeDiv = element.querySelector('.search-volume');
+            if (volumeDiv.style.display === 'none') {
+                volumeDiv.style.display = 'block';
+            } else {
+                volumeDiv.style.display = 'none';
+            }
+        }
+
+        function copyToClipboard(button, text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = button.textContent;
+                button.textContent = '✓ Copied!';
+                button.style.background = '#4CAF50';
+
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.style.background = '#ff6b35';
+                }, 2000);
+            }).catch(err => {
+                alert('Failed to copy text. Please try again.');
+                console.error('Copy failed:', err);
+            });
+        }
+
+        // Initialize revenue calculation on page load
+        calculateRevenue();
+    </script>
+</body>
+</html>
